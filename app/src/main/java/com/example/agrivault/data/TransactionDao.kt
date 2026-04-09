@@ -5,6 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface TransactionDao {
@@ -18,8 +19,8 @@ interface TransactionDao {
     suspend fun deleteTransaction(transaction: TransactionEntity)
 
     @Query("SELECT * FROM transactions ORDER BY date DESC")
-    suspend fun getAllTransactions(): List<TransactionEntity>
+    fun getAllTransactions(): Flow<List<TransactionEntity>>
 
     @Query("SELECT * FROM transactions WHERE categoryId = :categoryId")
-    suspend fun getTransactionsByCategory(categoryId: Int): List<TransactionEntity>
+    fun getTransactionsByCategory(categoryId: Int): Flow<List<TransactionEntity>>
 }
